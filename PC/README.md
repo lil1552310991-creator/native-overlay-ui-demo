@@ -1,13 +1,14 @@
-# Windows PC build
+# Windows PC build and demo
 
-The source is under `Source/`. Build with CMake 3.24+, Ninja, and a C++20 Windows x64 compiler. The repository includes a previously built executable under `Builds/Windows-x64/`, but does not include the original music/image/lyric resource pack, so the EXE is not a self-contained demo here.
+Run `Builds/Windows-x64/ui_preview_144.exe` from its directory with the adjacent `assets/` directory intact. The demo assets and executable are included.
 
-Build and test from this directory:
+Build from this directory with CMake 3.24+, Ninja, and a C++20 Windows x64 compiler:
 
 ```powershell
 cmake -S Source -B Source/build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build Source/build --parallel
 ctest --test-dir Source/build --output-on-failure
+cmake --install Source/build --prefix .\LocalDemo
 ```
 
-The project expects media files listed in the top-level README for the complete preview. Only use resources you created or have permission to redistribute. The build may compile without those media files; the full demo runtime requires a compatible pack.
+The build installs the matching assets from `Source/projects/persona/generated/`.

@@ -3,17 +3,3 @@
 **/cmake-build-*/
 **/out/
 **/dist/
-
-# User-provided runtime resources (do not commit copyrighted media)
-PC/Source/projects/persona/generated/*.jpg
-PC/Source/projects/persona/generated/*.jpeg
-PC/Source/projects/persona/generated/*.png
-PC/Source/projects/persona/generated/*.webp
-PC/Source/projects/persona/generated/*.mp3
-PC/Source/projects/persona/generated/*.tsv
-Android/Source/persona-android-demo/assets/*.jpg
-Android/Source/persona-android-demo/assets/*.jpeg
-Android/Source/persona-android-demo/assets/*.png
-Android/Source/persona-android-demo/assets/*.webp
-Android/Source/persona-android-demo/assets/*.mp3
-Android/Source/persona-android-demo/assets/*.tsv

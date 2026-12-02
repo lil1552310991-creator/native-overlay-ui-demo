@@ -1,11 +1,30 @@
-# Android ARM64 source
+# Android ARM64 Root build and demo
 
-This is a Root-level overlay experiment, not an APK and not an ordinary installable app. The public source package intentionally excludes the old self-extracting `.sh` builds because those binaries bundled game-recorded audio and online-collected images that are not included in this repository.
+`Builds/ARM64-Root/` contains two self-extracting shell builds. They are not APKs and require an ARM64 Android device with Root access and MT Manager to run. Run only one variant at a time. The package unpacks temporarily into memory and rerunning the same file closes its instance.
 
-## Source layout
+| File | Hide island | Volume key restores capsule | Long-press star offers exit |
+|---|---|---|---|
+| `灵动岛-仅隐藏版.sh` | Long-press island for about 0.65 seconds | Yes | No exit entry |
+| `灵动岛-隐藏加退出版.sh` | Long-press island for about 0.65 seconds | Yes | Confirmation dialog; tap CLOSE |
 
-Keep `Source/persona-root` and `Source/persona-android-demo` as siblings. The former contains the C++/Java host, tests, CMake and packaging scripts; the latter contains the ImGui source and optional runtime assets.
+## Source and assets
 
-The original build requires PowerShell, Python 3, CMake, a JDK, Android SDK platform 36, build-tools 36.0.0, NDK 27.2.12479018, and the NDK-bundled CMake 3.22.1/Ninja. The original recipe is preserved in the project history, but a complete package requires a rights-cleared asset pack (tracks, lyrics, covers/background and optional textures). Do not run Root builds on a device unless you understand and have reviewed the produced program.
+Keep `Source/persona-root` and `Source/persona-android-demo` side by side. The former contains the C++/Java host, tests, CMake and packaging scripts; the latter contains the ImGui source and shared assets.
 
-No device is accessed or modified by compiling the source.
+## Rebuild on Windows
+
+Requires PowerShell, Python 3, CMake, a JDK, Android SDK platform 36, build-tools 36.0.0, NDK 27.2.12479018, and the NDK-bundled CMake 3.22.1/Ninja. In `Source/persona-root`, use the original build recipe:
+
+```powershell
+$ErrorActionPreference='Stop'
+foreach ($edition in 'OFF','ON') {
+    cmake -S . -B build "-DPERSONA_ALLOW_EXIT=$edition"
+    if ($LASTEXITCODE) { throw 'Configure failed' }
+    .\build-root.ps1
+    $name = if ($edition -eq 'ON') {'灵动岛-隐藏加退出版.sh'} else {'灵动岛-仅隐藏版.sh'}
+    python packaging/build.py out/bundle "dist/$name"
+    if ($LASTEXITCODE) { throw 'Packaging failed' }
+}
+```
+
+The build creates Root shell packages under `Source/persona-root/dist`. Review source and understand the implications before running with Root. This repository does not automatically access or modify a device.

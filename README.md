@@ -2,29 +2,29 @@
 
 A cross-platform UI prototype with a Windows/Direct3D 11 preview and an Android ARM64 overlay implementation.
 
-> This repository contains interface/demo code only. It is not connected to a game or a real host. The Android implementation is a Root-only overlay experiment, not an APK and not a normal consumer app.
+> This is a standalone interface/demo project. The Android implementation is a Root-only overlay experiment, not an APK or a normal consumer app. It is not connected to a real game host.
 
 ## Repository layout
 
 - `PC/Source/` — Windows C++20 source and Dear ImGui dependency.
-- `PC/Builds/Windows-x64/ui_preview_144.exe` — previously built Windows demo executable. The resource pack is intentionally not included, so this binary is not a self-contained runnable demo in this repository.
-- `Android/Source/persona-root/` and `Android/Source/persona-android-demo/` — Android ARM64 C++/Java source and the ImGui source used by the build. Keep these directories side by side.
+- `PC/Builds/Windows-x64/` — Windows demo executable and its adjacent `assets/` runtime pack. Extract/clone the whole directory structure before running.
+- `Android/Source/persona-root/` and `Android/Source/persona-android-demo/` — Android ARM64 C++/Java source and the ImGui source used by the build; keep these directories side by side.
+- `Android/Builds/ARM64-Root/` — two self-extracting Root shell builds for ARM64 Android. These are not APK files. See `Android/README.md` before use.
 - `PC/licenses/`, `Android/licenses/` — notices for included third-party components and fonts.
+- `ASSET_PROVENANCE.md` — publisher confirmation regarding public redistribution authorization for bundled media/builds.
 
-## Resource pack intentionally omitted
+## Included demo resources
 
-The original demonstration used music recorded from a game, online-collected images, and song/lyric data. They are not included here because being replaceable placeholders does not itself grant permission to redistribute them publicly. No Android self-extracting Root build is included because those builds bundle the same media. Add only assets that you created or are licensed to redistribute, and preserve the required notices.
-
-The runtime asset directory expects the following files (intentionally not included):
+The replaceable demo resource pack is included. The runtime files are:
 
 - Catalogue: `tracks.tsv`
-- Track metadata/lyrics: `song-1.tsv`, `song-2.tsv`, `song-3.tsv`, `song-4.tsv`, `song-5.tsv`
+- Lyrics/track data: `song-1.tsv`, `song-2.tsv`, `song-3.tsv`, `song-4.tsv`, `song-5.tsv`
 - Audio: `song-1.mp3`, `song-2.mp3`, `song-3.mp3`, `song-4.mp3`, `song-5.mp3`
 - Background: `bg.jpg`
 - Covers: `cover-1.jpg`, `cover-2.jpg`, `cover-3.jpg`, `cover-4.jpg`, `cover-5.jpg`
-- Optional UI textures: `panel-shadow.png`, `row-type.png`, and its metadata `row-type.tsv`
+- Optional textures: `panel-shadow.png`, `row-type.png`, `row-type.tsv`
 
-The source compiles without the omitted media, but the full interactive preview needs a compatible resource pack.
+The publisher confirmed public redistribution authorization for the bundled assets; see `ASSET_PROVENANCE.md`.
 
 ## Build: Windows
 
@@ -34,14 +34,15 @@ Requirements: CMake 3.24+, Ninja, and a C++20 Windows x64 compiler. From `PC/Sou
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel
 ctest --test-dir build --output-on-failure
+cmake --install build --prefix .\LocalDemo
 ```
 
-For a complete runtime demo, place a rights-cleared resource pack at the path passed to the program (or in the installed `assets` directory). See `PC/README.md`.
+The install step copies the source asset pack into the output directory.
 
-## Build: Android
+## Build and run: Android
 
-See `Android/README.md` for the Android toolchain and packaging steps. Building or running the overlay requires an ARM64 Android device and Root privileges. Review the source and understand the impact before running any Root-level program. No device operation is performed by this repository's build instructions.
+See `Android/README.md` for toolchain requirements, build steps, and the two Root build variants. Running them requires an ARM64 Android device and Root privileges. Review the code and understand the effects before running any Root-level program.
 
 ## License
 
-Project code is offered under the MIT License in `LICENSE`. Third-party code and fonts remain under their respective licenses in the `licenses` directories. This license does not cover trademarks, third-party game assets, or any user-supplied media.
+Project code is offered under the MIT License in `LICENSE`. Third-party code and fonts remain under their respective licenses in the `licenses` directories. The project license does not replace any third-party asset notices.
