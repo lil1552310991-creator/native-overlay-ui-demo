@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.22)
+project(PersonaRoot LANGUAGES CXX)
+option(PERSONA_ALLOW_EXIT "Enable explicit on-screen exit confirmation" OFF)
+set(CMAKE_CXX_STANDARD 20)
+set(IMGUI "${CMAKE_CURRENT_SOURCE_DIR}/../persona-android-demo/imgui")
+add_library(persona_root SHARED native/mobile.cpp ui/model.cpp ui/view.cpp ui/lyrics.cpp ui/mock_playback.cpp
+  ${IMGUI}/imgui.cpp ${IMGUI}/imgui_draw.cpp ${IMGUI}/imgui_widgets.cpp ${IMGUI}/imgui_tables.cpp ${IMGUI}/backends/imgui_impl_opengl3.cpp)
+target_include_directories(persona_root PRIVATE native ui ${IMGUI} ${IMGUI}/backends)
+target_compile_definitions(persona_root PRIVATE IMGUI_IMPL_OPENGL_ES3)
+target_compile_definitions(persona_root PRIVATE PERSONA_ALLOW_EXIT=$<BOOL:${PERSONA_ALLOW_EXIT}>)
+target_link_libraries(persona_root PRIVATE GLESv3 EGL android log jnigraphics)
+add_library(persona_song SHARED native/song_output.cpp)
+target_link_libraries(persona_song PRIVATE aaudio)
