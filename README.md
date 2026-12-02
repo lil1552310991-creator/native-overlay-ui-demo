@@ -15,7 +15,16 @@ A cross-platform UI prototype with a Windows/Direct3D 11 preview and an Android 
 
 The original demonstration used music recorded from a game, online-collected images, and song/lyric data. They are not included here because being replaceable placeholders does not itself grant permission to redistribute them publicly. No Android self-extracting Root build is included because those builds bundle the same media. Add only assets that you created or are licensed to redistribute, and preserve the required notices.
 
-The source expects these resource filenames in its runtime asset directory: `tracks.tsv`, `song-1.tsv` through `song-5.tsv`, `song-1.mp3` through `song-5.mp3`, `bg.jpg`, and `cover-1.jpg` through `cover-5.jpg`. Optional UI textures include `panel-shadow.png` and `row-type.png` with `row-type.tsv`. The source compiles without the omitted media, but the full interactive preview needs a compatible resource pack.
+The runtime asset directory expects the following files (intentionally not included):
+
+- Catalogue: `tracks.tsv`
+- Track metadata/lyrics: `song-1.tsv`, `song-2.tsv`, `song-3.tsv`, `song-4.tsv`, `song-5.tsv`
+- Audio: `song-1.mp3`, `song-2.mp3`, `song-3.mp3`, `song-4.mp3`, `song-5.mp3`
+- Background: `bg.jpg`
+- Covers: `cover-1.jpg`, `cover-2.jpg`, `cover-3.jpg`, `cover-4.jpg`, `cover-5.jpg`
+- Optional UI textures: `panel-shadow.png`, `row-type.png`, and its metadata `row-type.tsv`
+
+The source compiles without the omitted media, but the full interactive preview needs a compatible resource pack.
 
 ## Build: Windows
 
